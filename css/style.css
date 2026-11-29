@@ -1,0 +1,87 @@
+@font-face{font-family:'JetBrains Mono';src:url('../fonts/jetbrains-mono-latin-ext-400-normal.woff2?v=mono1') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';src:url('../fonts/jetbrains-mono-latin-400-normal.woff2?v=mono1') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';src:url('../fonts/jetbrains-mono-latin-ext-700-normal.woff2?v=mono1') format('woff2');font-style:normal;font-weight:700;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';src:url('../fonts/jetbrains-mono-latin-700-normal.woff2?v=mono1') format('woff2');font-style:normal;font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--bg:#ffffff;--fg:#1a1a1a;--mut:#6f6f6f;--line:#cfcfcf;--code-bg:#f2f2f2;color-scheme:light}
+[data-theme="dark"]{--bg:#0e0e0e;--fg:#e6e6e6;--mut:#8a8a8a;--line:#3a3a3a;--code-bg:#191919;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{text-transform:lowercase}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 14px/1.65 'JetBrains Mono',ui-monospace,monospace;font-synthesis:none;text-transform:lowercase}
+p,h1,h2,h3{margin:0}
+a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;text-decoration-color:var(--mut)}
+a:hover{color:var(--fg);text-decoration-color:var(--fg)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
+.page{width:100%;max-width:640px;margin-inline:auto;padding:72px 24px 80px}
+.navigation{margin-bottom:42px}
+.navigation nav,.nav-links,.section-heading,.footer-row{display:flex;align-items:baseline}
+.navigation nav{justify-content:space-between;gap:16px}
+.name{font-size:16px;font-weight:700;text-decoration:none;white-space:nowrap}
+.nav-links{gap:20px;font-size:14px;color:var(--mut)}
+.nav-links a{white-space:nowrap;text-decoration:none}
+.nav-links a:hover{color:var(--fg)}
+[data-theme-toggle]{padding:0;border:0;background:none;color:var(--mut);font:inherit;font-size:14px;line-height:1;cursor:pointer}
+[data-theme-toggle]:hover{color:var(--fg)}
+.intro{padding-bottom:14px}
+.intro h1{font-size:26px;line-height:1.35;font-weight:700;margin:0 0 16px}
+.intro-copy{color:var(--fg)}
+.intro-copy p{margin:0 0 12px}
+.intro-link{display:inline-block;margin-top:2px;color:var(--mut)}
+.intro-link:hover{color:var(--fg)}
+.section{margin-top:24px;padding-bottom:8px}
+.section-heading{justify-content:flex-start;gap:10px}
+.section-heading h1,.section-heading h2{font-size:14px;line-height:1.65;font-weight:700;color:var(--fg)}
+.section-heading span{font-size:14px;color:var(--mut)}
+.post-list{width:100%;margin-top:8px}
+.post-list ul{margin:0;padding-left:22px;list-style:disc}
+.post-list li{margin:4px 0}
+.post-list ul ul{list-style:circle;color:var(--mut)}
+.post-list .post-details{font-size:13px;overflow-wrap:anywhere}
+.post-list .post-details a,.tags a{color:var(--mut)}
+.post-list .post-details a:hover,.tags a:hover{color:var(--fg)}
+.post-title{color:var(--fg);overflow-wrap:anywhere}
+.post-date{color:var(--mut);white-space:nowrap}
+.post-description{color:var(--mut)}
+.status{margin-top:8px;font-size:13px;color:var(--mut)}
+.see-all{display:inline-block;margin-top:8px;color:var(--mut);font-size:14px}
+.see-all:hover{color:var(--fg)}
+.archive .section-heading{gap:10px}
+.archive .section-heading h1{font-size:14px;font-weight:700;color:var(--fg)}
+.tag-filter{display:flex;flex-wrap:wrap;gap:2px 8px;margin-top:14px}
+.tag-filter-button{min-height:40px;padding:4px 2px;border:0;background:none;color:var(--mut);font:inherit;cursor:pointer}
+.tag-filter-button:hover,.tag-filter-button[aria-pressed="true"]{color:var(--fg)}
+.tag-filter-button[aria-pressed="true"]{font-weight:700}
+footer{margin-top:42px;color:var(--mut);font-size:13px}
+.footer-row{justify-content:space-between;gap:10px}
+.footer-links{display:flex;gap:8px;flex-wrap:wrap}
+.footer-links a{color:var(--mut)}
+.footer-links a:hover{color:var(--fg)}
+#post{padding-bottom:24px}
+.back-link{display:inline-block;margin-bottom:24px;color:var(--mut)}
+.article-meta{margin-bottom:10px;color:var(--mut);font-size:13px}
+.article-title{margin-bottom:22px;font-size:24px;line-height:1.4;font-weight:700}
+#post>.tags{margin-bottom:18px;color:var(--mut);font-size:13px}
+.prose{font-size:15px;line-height:1.7;overflow-wrap:anywhere}
+.prose>*+*{margin-top:18px}
+.prose h2,.prose h3{color:var(--fg);font-weight:700}
+.prose h2{margin-top:30px;font-size:20px}
+.prose h3{font-size:17px}
+.prose a{text-decoration:underline dotted}
+.prose a:hover{color:var(--fg)}
+.prose ul,.prose ol{padding-left:24px}
+.prose blockquote{margin-left:0;margin-right:0;padding-left:18px;border-left:2px solid var(--line);color:var(--mut)}
+.prose pre{overflow-x:auto;padding:16px;background:var(--code-bg);font-family:'JetBrains Mono',ui-monospace,monospace}
+.prose code{padding:2px 4px;background:var(--code-bg);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.9em}
+.prose pre code{padding:0}
+.prose img{max-width:100%;height:auto}
+code,pre,[data-preserve-case],a[href^="mailto:"]{text-transform:none}
+.prose strong,.prose b{font-weight:700;color:var(--fg)}
+@media(max-width:540px){
+  .page{padding-top:40px}
+  .navigation{margin-bottom:36px}
+  .navigation nav{flex-wrap:wrap;gap:12px}
+  .nav-links{gap:15px;margin-left:auto}
+  .section{margin-top:22px}
+  .footer-row{flex-wrap:wrap}
+  footer{margin-top:36px}
+}
