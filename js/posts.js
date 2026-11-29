@@ -41,25 +41,43 @@ function displayDate(date) {
 }
 function tagLinks(post) {
   const tags = element('div', 'tags');
-  for (const tag of post.tags) {
+  appendTagLinks(tags, post);
+  return tags;
+}
+function appendTagLinks(container, post) {
+  post.tags.forEach((tag, index) => {
+    if (index) container.append(document.createTextNode(', '));
     const link = element('a', 'tag', tag);
     link.href = post.type + '.html?tag=' + encodeURIComponent(tag);
-    tags.append(link);
-  }
-  return tags;
+    container.append(link);
+  });
 }
 function row(post) {
   const blog = post.type === 'blog';
-  const container = element('div', 'post-row' + (blog ? ' blog-row' : ''));
-  const anchor = element('a', 'post-title', post.title + ' →');
+  const container = element('li', 'post-row' + (blog ? ' blog-row' : ''));
+  const anchor = element('a', 'post-title', post.title);
   anchor.href = 'post.html?type=' + post.type + '&slug=' + encodeURIComponent(post.slug);
-  const left = element('div', 'post-left');
-  if (blog) left.append(element('time', 'post-meta', displayDate(post.date)));
-  if (blog) left.firstChild.dateTime = post.date;
-  left.append(anchor);
-  if (!blog) left.append(element('span', 'post-description', post.description || ''));
-  if (post.tags.length) left.append(tagLinks(post));
-  container.append(left, element('span', 'post-meta', blog ? post.readingTime + ' min read' : post.year || post.date.slice(0, 4)));
+  if (blog) {
+    const date = element('time', 'post-date', post.date);
+    date.dateTime = post.date;
+    container.append(date, document.createTextNode(' '), anchor);
+  } else {
+    container.append(anchor);
+  }
+  const details = element('ul', 'post-details');
+  const detail = element('li');
+  if (blog) {
+    detail.append(document.createTextNode(post.readingTime + ' min read'));
+  } else {
+    detail.append(element('span', 'post-description', post.description || ''));
+    detail.append(document.createTextNode(' · ' + (post.year || post.date.slice(0, 4))));
+  }
+  if (post.tags.length) {
+    detail.append(document.createTextNode(' · '));
+    appendTagLinks(detail, post);
+  }
+  details.append(detail);
+  container.append(details);
   return container;
 }
 function renderArchive(list, posts, incomplete) {
@@ -68,14 +86,16 @@ function renderArchive(list, posts, incomplete) {
   function draw() {
     const selected = new URLSearchParams(location.search).get('tag') || '';
     const shown = selected ? posts.filter(post => post.tags.includes(selected)) : posts;
-    list.replaceChildren(...shown.map(row));
+    const items = element('ul', 'post-items');
+    items.append(...shown.map(row));
+    list.replaceChildren(items);
     if (!shown.length) list.append(element('p', 'status', selected && posts.length ? 'No posts with this tag just yet.' : 'nothing here yet.'));
     filter.hidden = !posts.length;
     if (incomplete) list.append(element('p', 'status', 'Some posts couldn’t be loaded. Please try again later.'));
     const options = ['', ...tags];
     if (selected && !tags.includes(selected)) options.push(selected);
     filter.replaceChildren(...options.map(tag => {
-      const button = element('button', 'tag', tag || 'all');
+      const button = element('button', 'tag-filter-button', '[' + (tag || 'all') + ']');
       button.type = 'button';
       button.setAttribute('aria-pressed', String(tag === selected));
       button.addEventListener('click', () => {
@@ -106,7 +126,10 @@ async function renderLists() {
         renderArchive(list, posts, results.some(result => result.status === 'rejected'));
         return;
       }
-      list.replaceChildren(...posts.slice(0, Number(list.dataset.limit) || posts.length).map(row));
+      const visible = posts.slice(0, Number(list.dataset.limit) || posts.length);
+      const items = element('ul', 'post-items');
+      items.append(...visible.map(row));
+      list.replaceChildren(items);
       if (!posts.length) list.append(element('p', 'status', results.length ? 'These posts are taking a little break. Please try again later.' : 'nothing here yet.'));
       else if (results.some(result => result.status === 'rejected')) list.append(element('p', 'status', 'A few posts couldn’t be loaded. Please try again later.'));
     }));
