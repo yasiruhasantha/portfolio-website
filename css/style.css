@@ -60,7 +60,7 @@ footer{margin-top:42px;color:var(--mut);font-size:13px}
 .back-link{display:inline-block;margin-bottom:24px;color:var(--mut)}
 .article-meta{margin-bottom:10px;color:var(--mut);font-size:13px}
 .article-title{margin-bottom:22px;font-size:24px;line-height:1.4;font-weight:700}
-#post>.tags{display:flex;flex-wrap:wrap;gap:0 6px;margin-bottom:18px;color:var(--mut);font-size:13px}
+#post>.tags{margin-bottom:18px;color:var(--mut);font-size:13px}
 .prose{font-size:15px;line-height:1.7;overflow-wrap:anywhere}
 .prose>*+*{margin-top:18px}
 .prose h2,.prose h3{color:var(--fg);font-weight:700}
